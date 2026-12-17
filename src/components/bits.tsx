@@ -87,7 +87,7 @@ export function StatCard({
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm text-muted-foreground">{label}</p>
+        <p className="text-sm leading-tight text-muted-foreground">{label}</p>
         <p className="text-2xl font-extrabold text-foreground">{value}</p>
       </div>
     </div>

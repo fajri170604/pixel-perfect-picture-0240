@@ -11,7 +11,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -64,8 +64,11 @@ export function DashboardShell({ role, children }: { role: Role; children: React
 
   const allowed = ready && user?.role === role;
 
+  // Saat pengguna menekan Keluar, penjaga di bawah tidak boleh mengalihkan ke halaman login.
+  const keluarRef = useRef(false);
+
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || keluarRef.current) return;
     if (!user) {
       toast.info("Silakan login terlebih dahulu.");
       void navigate({ to: "/login" });
@@ -82,13 +85,11 @@ export function DashboardShell({ role, children }: { role: Role; children: React
     );
   }
 
-  // Pindah ke beranda dulu, baru hapus sesi: bila sesi dihapus lebih dulu,
-  // penjaga di atas keburu mengalihkan ke halaman login.
   const keluar = () => {
-    void navigate({ to: "/" }).then(() => {
-      logout();
-      toast.success("Anda telah keluar.");
-    });
+    keluarRef.current = true;
+    logout();
+    toast.success("Anda telah keluar.");
+    void navigate({ to: "/" });
   };
 
   const menu = MENUS[role];

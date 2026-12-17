@@ -284,7 +284,10 @@ function TukarTambah() {
                       <input
                         type="checkbox"
                         checked={setuju}
-                        onChange={(e) => setSetuju(e.target.checked)}
+                        onChange={(e) => {
+                          setSetuju(e.target.checked);
+                          setErrors(({ setuju: _, ...rest }) => rest);
+                        }}
                         className="mt-0.5 size-4 accent-success"
                       />
                       Saya setuju menambah uang {formatRupiah(hasil.tambahanUang)}
