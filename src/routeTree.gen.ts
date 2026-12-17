@@ -10,33 +10,243 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AkunRouteImport } from './routes/akun'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as TukarTambahRouteImport } from './routes/tukar-tambah'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminPenggunaRouteImport } from './routes/admin.pengguna'
+import { Route as AdminProdukRouteImport } from './routes/admin.produk'
+import { Route as AdminTransaksiRouteImport } from './routes/admin.transaksi'
+import { Route as AdminTukarTambahRouteImport } from './routes/admin.tukar-tambah'
+import { Route as AkunIndexRouteImport } from './routes/akun.index'
+import { Route as AkunKeranjangRouteImport } from './routes/akun.keranjang'
+import { Route as AkunProdukRouteImport } from './routes/akun.produk'
+import { Route as AkunProfilRouteImport } from './routes/akun.profil'
+import { Route as AkunTransaksiRouteImport } from './routes/akun.transaksi'
+import { Route as AkunTukarTambahRouteImport } from './routes/akun.tukar-tambah'
+import { Route as ProdukIdRouteImport } from './routes/produk.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkunRoute = AkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TukarTambahRoute = TukarTambahRouteImport.update({
+  id: '/tukar-tambah',
+  path: '/tukar-tambah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPenggunaRoute = AdminPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProdukRoute = AdminProdukRouteImport.update({
+  id: '/produk',
+  path: '/produk',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTransaksiRoute = AdminTransaksiRouteImport.update({
+  id: '/transaksi',
+  path: '/transaksi',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTukarTambahRoute = AdminTukarTambahRouteImport.update({
+  id: '/tukar-tambah',
+  path: '/tukar-tambah',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AkunIndexRoute = AkunIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AkunRoute,
+} as any)
+const AkunKeranjangRoute = AkunKeranjangRouteImport.update({
+  id: '/keranjang',
+  path: '/keranjang',
+  getParentRoute: () => AkunRoute,
+} as any)
+const AkunProdukRoute = AkunProdukRouteImport.update({
+  id: '/produk',
+  path: '/produk',
+  getParentRoute: () => AkunRoute,
+} as any)
+const AkunProfilRoute = AkunProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AkunRoute,
+} as any)
+const AkunTransaksiRoute = AkunTransaksiRouteImport.update({
+  id: '/transaksi',
+  path: '/transaksi',
+  getParentRoute: () => AkunRoute,
+} as any)
+const AkunTukarTambahRoute = AkunTukarTambahRouteImport.update({
+  id: '/tukar-tambah',
+  path: '/tukar-tambah',
+  getParentRoute: () => AkunRoute,
+} as any)
+const ProdukIdRoute = ProdukIdRouteImport.update({
+  id: '/produk/$id',
+  path: '/produk/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/akun': typeof AkunRouteWithChildren
+  '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/tukar-tambah': typeof TukarTambahRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/produk': typeof AdminProdukRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin/tukar-tambah': typeof AdminTukarTambahRoute
+  '/akun/keranjang': typeof AkunKeranjangRoute
+  '/akun/produk': typeof AkunProdukRoute
+  '/akun/profil': typeof AkunProfilRoute
+  '/akun/transaksi': typeof AkunTransaksiRoute
+  '/akun/tukar-tambah': typeof AkunTukarTambahRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/akun/': typeof AkunIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/tukar-tambah': typeof TukarTambahRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/produk': typeof AdminProdukRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin/tukar-tambah': typeof AdminTukarTambahRoute
+  '/akun/keranjang': typeof AkunKeranjangRoute
+  '/akun/produk': typeof AkunProdukRoute
+  '/akun/profil': typeof AkunProfilRoute
+  '/akun/transaksi': typeof AkunTransaksiRoute
+  '/akun/tukar-tambah': typeof AkunTukarTambahRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/akun': typeof AkunIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/akun': typeof AkunRouteWithChildren
+  '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/tukar-tambah': typeof TukarTambahRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/produk': typeof AdminProdukRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin/tukar-tambah': typeof AdminTukarTambahRoute
+  '/akun/keranjang': typeof AkunKeranjangRoute
+  '/akun/produk': typeof AkunProdukRoute
+  '/akun/profil': typeof AkunProfilRoute
+  '/akun/transaksi': typeof AkunTransaksiRoute
+  '/akun/tukar-tambah': typeof AkunTukarTambahRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/akun/': typeof AkunIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/akun'
+    | '/login'
+    | '/marketplace'
+    | '/tukar-tambah'
+    | '/admin/pengguna'
+    | '/admin/produk'
+    | '/admin/transaksi'
+    | '/admin/tukar-tambah'
+    | '/akun/keranjang'
+    | '/akun/produk'
+    | '/akun/profil'
+    | '/akun/transaksi'
+    | '/akun/tukar-tambah'
+    | '/produk/$id'
+    | '/admin/'
+    | '/akun/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/marketplace'
+    | '/tukar-tambah'
+    | '/admin/pengguna'
+    | '/admin/produk'
+    | '/admin/transaksi'
+    | '/admin/tukar-tambah'
+    | '/akun/keranjang'
+    | '/akun/produk'
+    | '/akun/profil'
+    | '/akun/transaksi'
+    | '/akun/tukar-tambah'
+    | '/produk/$id'
+    | '/admin'
+    | '/akun'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/akun'
+    | '/login'
+    | '/marketplace'
+    | '/tukar-tambah'
+    | '/admin/pengguna'
+    | '/admin/produk'
+    | '/admin/transaksi'
+    | '/admin/tukar-tambah'
+    | '/akun/keranjang'
+    | '/akun/produk'
+    | '/akun/profil'
+    | '/akun/transaksi'
+    | '/akun/tukar-tambah'
+    | '/produk/$id'
+    | '/admin/'
+    | '/akun/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AkunRoute: typeof AkunRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  TukarTambahRoute: typeof TukarTambahRoute
+  ProdukIdRoute: typeof ProdukIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +258,174 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akun': {
+      id: '/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AkunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tukar-tambah': {
+      id: '/tukar-tambah'
+      path: '/tukar-tambah'
+      fullPath: '/tukar-tambah'
+      preLoaderRoute: typeof TukarTambahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pengguna': {
+      id: '/admin/pengguna'
+      path: '/pengguna'
+      fullPath: '/admin/pengguna'
+      preLoaderRoute: typeof AdminPenggunaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/produk': {
+      id: '/admin/produk'
+      path: '/produk'
+      fullPath: '/admin/produk'
+      preLoaderRoute: typeof AdminProdukRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/transaksi': {
+      id: '/admin/transaksi'
+      path: '/transaksi'
+      fullPath: '/admin/transaksi'
+      preLoaderRoute: typeof AdminTransaksiRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tukar-tambah': {
+      id: '/admin/tukar-tambah'
+      path: '/tukar-tambah'
+      fullPath: '/admin/tukar-tambah'
+      preLoaderRoute: typeof AdminTukarTambahRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/akun/': {
+      id: '/akun/'
+      path: '/'
+      fullPath: '/akun/'
+      preLoaderRoute: typeof AkunIndexRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/akun/keranjang': {
+      id: '/akun/keranjang'
+      path: '/keranjang'
+      fullPath: '/akun/keranjang'
+      preLoaderRoute: typeof AkunKeranjangRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/akun/produk': {
+      id: '/akun/produk'
+      path: '/produk'
+      fullPath: '/akun/produk'
+      preLoaderRoute: typeof AkunProdukRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/akun/profil': {
+      id: '/akun/profil'
+      path: '/profil'
+      fullPath: '/akun/profil'
+      preLoaderRoute: typeof AkunProfilRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/akun/transaksi': {
+      id: '/akun/transaksi'
+      path: '/transaksi'
+      fullPath: '/akun/transaksi'
+      preLoaderRoute: typeof AkunTransaksiRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/akun/tukar-tambah': {
+      id: '/akun/tukar-tambah'
+      path: '/tukar-tambah'
+      fullPath: '/akun/tukar-tambah'
+      preLoaderRoute: typeof AkunTukarTambahRouteImport
+      parentRoute: typeof AkunRoute
+    }
+    '/produk/$id': {
+      id: '/produk/$id'
+      path: '/produk/$id'
+      fullPath: '/produk/$id'
+      preLoaderRoute: typeof ProdukIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminPenggunaRoute: typeof AdminPenggunaRoute
+  AdminProdukRoute: typeof AdminProdukRoute
+  AdminTransaksiRoute: typeof AdminTransaksiRoute
+  AdminTukarTambahRoute: typeof AdminTukarTambahRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminPenggunaRoute: AdminPenggunaRoute,
+  AdminProdukRoute: AdminProdukRoute,
+  AdminTransaksiRoute: AdminTransaksiRoute,
+  AdminTukarTambahRoute: AdminTukarTambahRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface AkunRouteChildren {
+  AkunKeranjangRoute: typeof AkunKeranjangRoute
+  AkunProdukRoute: typeof AkunProdukRoute
+  AkunProfilRoute: typeof AkunProfilRoute
+  AkunTransaksiRoute: typeof AkunTransaksiRoute
+  AkunTukarTambahRoute: typeof AkunTukarTambahRoute
+  AkunIndexRoute: typeof AkunIndexRoute
+}
+
+const AkunRouteChildren: AkunRouteChildren = {
+  AkunKeranjangRoute: AkunKeranjangRoute,
+  AkunProdukRoute: AkunProdukRoute,
+  AkunProfilRoute: AkunProfilRoute,
+  AkunTransaksiRoute: AkunTransaksiRoute,
+  AkunTukarTambahRoute: AkunTukarTambahRoute,
+  AkunIndexRoute: AkunIndexRoute,
+}
+
+const AkunRouteWithChildren = AkunRoute._addFileChildren(AkunRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AkunRoute: AkunRouteWithChildren,
+  LoginRoute: LoginRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  TukarTambahRoute: TukarTambahRoute,
+  ProdukIdRoute: ProdukIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

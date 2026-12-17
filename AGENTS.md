@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All app data is mock data: seeded in `src/lib/seed.ts`, held in the `AppProvider` context (`src/lib/store.tsx`) and persisted to the browser's localStorage. No backend, database or server functions. Why: the user's course assignment requires dummy data that runs locally with no database.
+- Sign-in is a mock session stored with that data; `DashboardShell` guards `/admin/*` and `/akun/*` by role in the browser. Why: there is no auth backend.
+- Product images are real files in `src/assets` (not CDN asset pointers), and `Product.image` stores an image key resolved by `gambarProduk()`. Why: the app must show its images when run locally, and keys stay valid across builds.
